@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Gallery</title>
+    <!-- Importing a nice font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">Product Gallery</a>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link">Home</a></li>
+            <li><a href="#" class="nav-link">Products</a></li>
+            <li><a href="#" class="nav-link">About</a></li>
+            <li><a href="#" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <button id="search-icon-btn" class="search-icon" title="Search">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+            <button id="theme-toggle-btn" class="theme-toggle-btn">
+                &#9790; <!-- Unicode for moon -->
+            </button>
+        </div>
+    </nav>
+    
+    <header class="page-header">
+        <h1>Our Products</h1>
+    </header>
+
+    <main class="gallery">
+        <!-- Product Card 1 -->
+        <div class="product-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQDZCmNxNZxvImoJ2TiW4CCR0u_WeXxCjPizr_ltc_Gwr6JK76z4z9Xa2F0gM2iOWcjE3dDvG1T5OFwkSRidHs3R8r7AtSEmnbQ5zssDNAjQyrDhJ0bsFiIBOfwrRTwGA&usqp=CAc" alt="Product 1">
+            <h3>Stylish Headphones</h3>
+            <p>Immerse yourself in high-quality sound with our premium headphones.</p>
+            <button class="buy-btn">Buy Now</button>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQckuxMJglcNiVCmXHdev2i9UPEp5zCKk3zSja07qgx8MoGsqMc5yQ68dV-ABYK-S75UWw6-bdwNlDZi2huWVhhBBc2uYu9FoyacXLXJ74GVypdiZiwGuhYvNm3qyeAxH_CmxhP3csuc7Y&usqp=CAc" alt="Product 2">
+            <h3>Modern Smartwatch</h3>
+            <p>Stay connected and track your fitness goals with our sleek smartwatch.</p>
+            <button class="buy-btn">Buy Now</button>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTG4m6C3l-iz-5fATBAES83SHBDKblCwSelfH40mp_U6yIQrKdcMi9uQqTKqjX8nRsF_BqAzUoKA3sZIX5Z_OX7xysRyDFrhqVSpRXMQwBfTG25XI9QxXL2&usqp=CAc" alt="Product 3">
+            <h3>Classic Leather Bag</h3>
+            <p>Elegant and durable, this bag is perfect for any occasion.</p>
+            <button class="buy-btn">Buy Now</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Product Gallery. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const searchIconBtn = document.getElementById('search-icon-btn');
+            const body = document.body;
+            
+            // Function to toggle the dark mode
+            const toggleDarkMode = () => {
+                body.classList.toggle('dark-mode');
+                
+                // Toggle the button text/icon
+                if (body.classList.contains('dark-mode')) {
+                    themeToggleBtn.innerHTML = '&#9728;'; // Unicode for sun
+                } else {
+                    themeToggleBtn.innerHTML = '&#9790;'; // Unicode for moon
+                }
+            };
+            
+            // Check for user's system preference and set theme initially
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                toggleDarkMode();
+            }
+
+            // Event listener for the theme toggle button
+            themeToggleBtn.addEventListener('click', toggleDarkMode);
+
+            // Event listener for the search icon
+            searchIconBtn.addEventListener('click', () => {
+                console.log('Search functionality triggered!');
+                // Replace with your search logic, e.g., show a search bar.
+            });
+        });
+    </script>
+</body>
+</html>
+
